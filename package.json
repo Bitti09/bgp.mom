@@ -20,7 +20,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.7",
-    "daisyui": "^5.7.50",
+    "daisyui": "^5.8.3",
     "flag-icons": "^7.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
