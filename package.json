@@ -16,17 +16,17 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": ">=14.3.4",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/cloudflare": ">=14.4.11 <15",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.7",
-    "daisyui": "^5.7.50",
-    "flag-icons": "^7.6.0",
+    "astro": "^7.5.2",
+    "daisyui": "^5.8.3",
+    "flag-icons": "^7.9.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
-    "undici": "^8.12.4",
-    "wrangler": ">=4.148"
+    "undici": "^8.14.1",
+    "wrangler": ">=4.176.0"
   }
 }
