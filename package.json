@@ -7,16 +7,18 @@
     "workerd"
   ],
   "scripts": {
-    "dev": "node scripts/generate-changelog.mjs && node scripts/generate-flag-css.mjs && astro dev",
-    "build": "node scripts/generate-changelog.mjs && node scripts/generate-flag-css.mjs && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "changelog": "node scripts/generate-changelog.mjs",
     "flags": "node scripts/generate-flag-css.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": ">=14.4.11 <15",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
@@ -26,7 +28,8 @@
     "typescript": "^7.1.2"
   },
   "devDependencies": {
-    "undici": "^8.14.1",
-    "wrangler": ">=4.176.0"
+    "@cloudflare/vite-plugin": "^2.2.0",
+    "cf": "^1.2.0",
+    "undici": "^8.14.1"
   }
 }
