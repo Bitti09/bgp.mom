@@ -6,18 +6,20 @@ interface Props {
 
 const { lines, maxVisibleLines = 4 } = Astro.props;
 const needsClamp = lines.length > maxVisibleLines;
+const visibleLines = needsClamp ? lines.slice(0, maxVisibleLines) : lines;
+const hiddenLines = needsClamp ? lines.slice(maxVisibleLines) : [];
 ---
 
 {needsClamp ? (
   <details class="expandable-notes">
     <summary class="text-xs text-base-content/80 leading-relaxed cursor-pointer">
-      {lines.slice(0, maxVisibleLines).map((line) => (
+      {visibleLines.map((line) => (
         <div>{line}</div>
       ))}
-      <div class="text-base-content/40 mt-0.5">…</div>
+      <div class="expandable-more text-base-content/40 mt-0.5">…</div>
     </summary>
-    <div class="text-xs text-base-content/80 leading-relaxed mt-1">
-      {lines.map((line) => (
+    <div class="text-xs text-base-content/80 leading-relaxed">
+      {hiddenLines.map((line) => (
         <div>{line}</div>
       ))}
     </div>
@@ -38,7 +40,7 @@ const needsClamp = lines.length > maxVisibleLines;
   .expandable-notes summary::-webkit-details-marker {
     display: none;
   }
-  .expandable-notes[open] summary {
+  .expandable-notes[open] .expandable-more {
     display: none;
   }
 </style>

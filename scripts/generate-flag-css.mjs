@@ -3,7 +3,7 @@ import path from "path";
 
 /**
  * Generates a trimmed flag-icons stylesheet containing only the country
- * flags actually referenced by provider locations in data/vps/*.json.
+ * flags actually referenced by provider locations in provider data.
  *
  * flag-icons ships ~260 countries (~411 KiB of inline SVG data URIs once
  * bundled). The directory only uses ~40, so this cuts the CSS payload
@@ -14,19 +14,35 @@ import path from "path";
  * CSS, and large ones (Spain, Mexico) become separately cached assets.
  */
 
-const DATA_DIR = "data/vps";
+const DATA_DIR = "data";
 const SOURCE_CSS = "node_modules/flag-icons/css/flag-icons.css";
 const OUTPUT_FILE = "src/assets/flag-icons-trimmed.css";
 
+// Mirrors the content collection glob: **/[!_]*.json under ./data
+function getProviderDataFiles(dir) {
+  const files = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...getProviderDataFiles(entryPath));
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith(".json") &&
+      !entry.name.startsWith("_")
+    ) {
+      files.push(entryPath);
+    }
+  }
+  return files;
+}
+
 function getUsedCountryCodes() {
   const codes = new Set();
-  const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith(".json"));
+  const files = getProviderDataFiles(DATA_DIR);
 
   for (const file of files) {
     try {
-      const data = JSON.parse(
-        fs.readFileSync(path.join(DATA_DIR, file), "utf-8"),
-      );
+      const data = JSON.parse(fs.readFileSync(file, "utf-8"));
       for (const location of data.locations || []) {
         const cc = location.split(", ").pop()?.trim().toLowerCase();
         if (cc && /^[a-z]{2}$/.test(cc)) {

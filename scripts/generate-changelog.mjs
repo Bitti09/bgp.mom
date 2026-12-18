@@ -11,17 +11,24 @@ if (process.env.CF_PAGES || process.env.CI || process.env.GITHUB_ACTIONS) {
     process.exit(0);
 }
 
+const titleCache = new Map();
+
 function getProviderTitle(filePath) {
+    if (titleCache.has(filePath)) return titleCache.get(filePath);
+
+    let title = path.basename(filePath, '.json');
     try {
         const fullPath = path.resolve(process.cwd(), filePath);
         if (fs.existsSync(fullPath)) {
             const content = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
-            return content.title || path.basename(filePath, '.json');
+            title = content.title || title;
         }
     } catch (e) {
         // Fallback to filename
     }
-    return path.basename(filePath, '.json');
+
+    titleCache.set(filePath, title);
+    return title;
 }
 
 function generateChangelog() {

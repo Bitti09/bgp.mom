@@ -26,6 +26,8 @@ const navItems = [
 
 const isActive = (href: string) =>
   href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+const nav = navItems.map((item) => ({ ...item, active: isActive(item.href) }));
+const policyActive = currentPath.startsWith("/policy");
 ---
 
 <!doctype html>
@@ -38,7 +40,7 @@ const isActive = (href: string) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://bgp.mom" />
+    <meta property="og:url" content={canonicalURL.href} />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta
@@ -48,7 +50,7 @@ const isActive = (href: string) =>
     <meta property="og:image" content="https://bgp.mom/og-image.png" />
 
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://bgp.mom" />
+    <meta property="twitter:url" content={canonicalURL.href} />
     <meta property="twitter:title" content={title} />
     <meta
       property="twitter:description"
@@ -59,39 +61,41 @@ const isActive = (href: string) =>
     <title>{title}</title>
 
     <script is:inline>
-      // Helper: Get the current theme from local storage or default to dark
+      // Helper: Get the stored theme or default to dark
       const getTheme = () => {
-        if (
-          typeof localStorage !== "undefined" &&
-          localStorage.getItem("theme")
-        ) {
-          return localStorage.getItem("theme");
+        try {
+          return localStorage.getItem("theme") || "dark";
+        } catch {
+          return "dark";
         }
-        return "dark";
       };
 
-      // Helper: Apply the theme to the HTML tag and save it
-      const setTheme = (theme) => {
+      // Helper: Apply the theme to the HTML tag
+      const applyTheme = (theme) => {
         document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
       };
 
-      // Apply theme immediately to prevent FOUC
-      setTheme(getTheme());
+      // Apply theme immediately to prevent FOUC (no storage write on load)
+      let currentTheme = getTheme();
+      applyTheme(currentTheme);
 
       // Sync the checkbox state after DOM is ready
       document.addEventListener("DOMContentLoaded", () => {
         const themeToggle = document.querySelector(".theme-controller");
         if (themeToggle) {
-          themeToggle.checked = getTheme() === "dark";
+          themeToggle.checked = currentTheme === "dark";
         }
       });
 
       // Global Toggle Function
       window.toggleTheme = () => {
-        const current = getTheme();
-        const next = current === "dark" ? "light" : "dark";
-        setTheme(next);
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(currentTheme);
+        try {
+          localStorage.setItem("theme", currentTheme);
+        } catch {
+          // Storage may be unavailable; the theme still applies for this page view.
+        }
       };
     </script>
   </head>
@@ -123,12 +127,12 @@ const isActive = (href: string) =>
               tabindex="0"
               class="menu menu-md dropdown-content mt-3 z-1 p-2 shadow bg-base-200 rounded-box w-64"
             >
-              {navItems.map((item) => (
+              {nav.map((item) => (
                 <li>
                   <a
                     href={item.href}
-                    class={isActive(item.href) ? "menu-active" : undefined}
-                    aria-current={isActive(item.href) ? "page" : undefined}
+                    class={item.active ? "menu-active" : undefined}
+                    aria-current={item.active ? "page" : undefined}
                   >
                     {item.label}
                   </a>
@@ -138,8 +142,8 @@ const isActive = (href: string) =>
               <li>
                 <a
                   href="/policy"
-                  class={currentPath.startsWith("/policy") ? "menu-active" : undefined}
-                  aria-current={currentPath.startsWith("/policy") ? "page" : undefined}
+                  class={policyActive ? "menu-active" : undefined}
+                  aria-current={policyActive ? "page" : undefined}
                 >
                   Policy
                 </a>
@@ -165,12 +169,12 @@ const isActive = (href: string) =>
 
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal">
-            {navItems.map((item) => (
+            {nav.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  class={isActive(item.href) ? "menu-active" : undefined}
-                  aria-current={isActive(item.href) ? "page" : undefined}
+                  class={item.active ? "menu-active" : undefined}
+                  aria-current={item.active ? "page" : undefined}
                 >
                   {item.label}
                 </a>
@@ -179,8 +183,8 @@ const isActive = (href: string) =>
             <li>
               <a
                 href="/policy"
-                class={currentPath.startsWith("/policy") ? "menu-active" : undefined}
-                aria-current={currentPath.startsWith("/policy") ? "page" : undefined}
+                class={policyActive ? "menu-active" : undefined}
+                aria-current={policyActive ? "page" : undefined}
               >
                 Policy
               </a>
