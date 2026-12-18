@@ -9,7 +9,9 @@ import {
 } from "../utils/types";
 import { resolveProviderImage } from "../utils/providerImages";
 
-interface Props extends BGPProvider {}
+interface Props extends BGPProvider {
+  priority?: boolean;
+}
 
 const {
   title,
@@ -27,6 +29,7 @@ const {
   pricing,
   currency = "USD",
   url,
+  priority = false,
 } = Astro.props;
 
 const tableTypeText = getTableTypeText(tableType);
@@ -57,8 +60,8 @@ const resolvedImage = resolveProviderImage(image);
       </a>
 
       <!-- Table Type - Middle -->
-      <button class="btn btn-sm btn-soft no-animation cursor-default"
-        >{tableTypeText}</button
+      <span class="btn btn-sm btn-soft no-animation cursor-default"
+        >{tableTypeText}</span
       >
 
       <!-- Status Badges - Right -->
@@ -172,7 +175,8 @@ const resolvedImage = resolveProviderImage(image);
                   alt={`${title} logo`}
                   width="48"
                   height="48"
-                  loading="lazy"
+                  loading={priority ? "eager" : "lazy"}
+                  fetchpriority={priority ? "high" : undefined}
                   decoding="async"
                   class="max-w-full max-h-full object-contain"
                 />
@@ -183,6 +187,7 @@ const resolvedImage = resolveProviderImage(image);
                   width={48}
                   height={48}
                   densities={[1, 2]}
+                  priority={priority}
                   class="max-w-full max-h-full object-contain"
                 />
               ) : (

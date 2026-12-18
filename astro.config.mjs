@@ -26,11 +26,12 @@ const generatedAssets = {
 export default defineConfig({
   site: "https://bgp.mom",
   output: "static",
+  session: false,
 
   vite: {
     plugins: [tailwindcss()],
   },
 
-  adapter: cloudflare(),
+  adapter: cloudflare({ imageService: "compile" }),
   integrations: [generatedAssets, sitemap()],
 });
