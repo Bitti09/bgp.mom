@@ -21,7 +21,7 @@
     "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "daisyui": "^5.8.3",
     "flag-icons": "^7.9.0",
     "tailwindcss": "^4.3.5",
