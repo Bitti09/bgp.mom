@@ -23,7 +23,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "daisyui": "^5.8.3",
-    "flag-icons": "^7.9.0",
+    "flag-icons": "^7.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   },
